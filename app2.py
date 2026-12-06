@@ -1121,14 +1121,14 @@ def login_page():
     st.markdown("""
     <style>
     :root { color-scheme: light; }
-    [data-testid="stForm"] { background: rgba(20, 25, 30, 0.65) !important; backdrop-filter: blur(12px) !important; -webkit-backdrop-filter: blur(12px) !important; border-radius: 20px !important; border: 1px solid rgba(255, 255, 255, 0.28) !important; padding: 40px !important; box-shadow: 0 15px 40px 0 rgba(0, 0, 0, 0.7) !important; }
-    [data-testid="stForm"] p, [data-testid="stForm"] label, [data-testid="stForm"] h4 { color: #ffffff !important; text-shadow: 1px 1px 3px rgba(0,0,0,0.8) !important; font-weight: 600; }
+    [data-testid="stForm"] { background: rgba(15, 28, 32, 0.82) !important; backdrop-filter: blur(12px) !important; -webkit-backdrop-filter: blur(12px) !important; border-radius: 20px !important; border: 1px solid rgba(255, 255, 255, 0.3) !important; padding: 40px !important; box-shadow: 0 15px 40px 0 rgba(0, 0, 0, 0.35) !important; }
+    [data-testid="stForm"] p, [data-testid="stForm"] label, [data-testid="stForm"] h4 { color: #ffffff !important; text-shadow: none !important; font-weight: 600; }
     .stTextInput input { background-color: #ffffff !important; border-radius: 8px !important; color: #111827 !important; -webkit-text-fill-color: #111827 !important; }
     [data-testid="stTextInput"] button, [data-testid="stTextInput"] button svg { color: #004D40 !important; fill: #004D40 !important; }
     [data-testid="stForm"] div.stButton > button, [data-testid="stFormSubmitButton"] > button { background-color: #00897B !important; color: white !important; width: 100%; border-radius: 8px !important; border: none !important; margin-top: 10px; font-weight: bold !important; }
     [data-testid="stForm"] div.stButton > button:hover, [data-testid="stFormSubmitButton"] > button:hover { background-color: #004D40 !important; }
-    .login-title { text-align: center; color: white; text-shadow: 2px 4px 6px rgba(0,0,0,0.95); font-weight: 900; font-size: 3.5rem; margin-bottom: 0px; margin-top: -40px; }
-    .login-subtitle { text-align: center; color: #b2dfdb; text-shadow: 2px 3px 5px rgba(0,0,0,0.95); font-weight: 700; font-size: 1.5rem; margin-bottom: 50px; }
+    .login-title { text-align: center; color: #004D40 !important; text-shadow: none !important; font-weight: 900; font-size: 3.3rem; margin-bottom: 4px; margin-top: -35px; letter-spacing: -0.5px; }
+    .login-subtitle { text-align: center; color: #00695C !important; text-shadow: none !important; font-weight: 700; font-size: 1.35rem; margin-bottom: 42px; }
     </style>
     """, unsafe_allow_html=True)
 
@@ -1448,7 +1448,7 @@ def admin_page():
         conn = get_db_connection()
         list_kader = pd.read_sql_query("SELECT username FROM users WHERE role='kader'", conn)['username'].tolist()
         df_users_kader = pd.read_sql_query(
-            "SELECT username, kecamatan, kelurahan, nama_posyandu, alamat_posyandu, penanggung_jawab FROM users WHERE role='kader'",
+            "SELECT username, password, kecamatan, kelurahan, nama_posyandu, alamat_posyandu, penanggung_jawab FROM users WHERE role='kader'",
             conn
         )
         conn.close()
@@ -1521,7 +1521,7 @@ def admin_page():
 
         with c_list:
             st.markdown("##### 📋 Daftar Akun Kader Terdaftar")
-            st.dataframe(df_users_kader, use_container_width=True, hide_index=True)
+            render_pagination(df_users_kader, page_size=10, key_prefix="admin_daftar_kader")
 
     with tab5:
         st.subheader("CMS: Pengaturan Konten Dashboard Utama")
